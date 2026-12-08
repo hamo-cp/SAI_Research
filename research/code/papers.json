@@ -1,0 +1,228 @@
+[
+  {
+    "id": "prefix-reuse",
+    "title": "A warm model still has to read the prompt",
+    "kind": "Local measurement + separate simulation",
+    "metric": "24.64 s → 1.90 s",
+    "figure": "Paired request times on a common scale. Lines join two measurements of the same synthetic input; values exclude the cache-priming request.",
+    "data": [
+      "prefix"
+    ],
+    "code": [
+      "prefix-simulation.cjs"
+    ],
+    "abstract": "We separated loading model weights from processing the prompt. With a resident LFM3-1.7B Q4_K_M model, enabling the reuse of a primed prefix cut the median full-request latency by about 92% in four paired trials. Decode time barely moved. The speedup was real for the workload; the output failed the exact-match criterion in every run.",
+    "sections": [
+      [
+        "Question",
+        "Does a loaded model make a long prompt cheap? Not necessarily: weight residency and reuse of already-computed prompt state are separate. We expected a change in prompt processing, not generation."
+      ],
+      [
+        "Method",
+        "On CPU, llama.cpp b13004 (a105b1924), local POST /completion, one resident quantized model. Each of four blocks used a block-specific ID, 90 numbered sentences (“Row i is a blue cube.”), and the suffix “Answer with MARBLE only. Answer:”. Each timed request was preceded by the same prompt with n_predict=0 and cache_prompt=true. The timed request used seed 42, temperature 0, n_predict=8, reasoning budget 0 and no streaming. Within each pair only cache_prompt changed; order alternated yes/no, no/yes, yes/no, no/yes. Wall time ended when the complete response had arrived."
+      ],
+      [
+        "Results",
+        "Without reuse, all 735 input tokens were processed; with reuse 731 were cached and 4 processed. Median wall latency fell from 24.6435 s to 1.896 s. Medians for prompt processing were 23.917 s and 1.157 s; decoding eight output tokens took about 0.72 s in both. The paired differences are shown individually below. Outputs matched by hash within each pair, but all eight hit the output cap and none returned exactly MARBLE."
+      ],
+      [
+        "Separate simulation",
+        "A deterministic one-entry surrogate compared putting variable input before versus after a fixed template. For a 512-token synthetic template, grouping four related requests reduced counted input work by 70.46%; introducing a new template every fifth request cut that saving to 42.28%. Alternation eliminated it. These are counts of abstract tokens, not elapsed times or an evaluation of a real cache policy."
+      ],
+      [
+        "Interpretation and limits",
+        "This experiment establishes a narrow prefill effect, not that OpenClaw is 13 times faster, that generation improved, or that cache reuse preserves quality across prompts. The initial priming cost is excluded; a one-off prompt will not get this result. We did not measure time to first token, isolate process memory peaks, or run unrelated suffixes. The filename hash in the lab note described a candidate weight file, not a verified handle held by the running process."
+      ],
+      [
+        "Reproduction and next test",
+        "The evidence file preserves all eight timing rows. Re-run the abstract simulation with the linked Node script. For a hardware replication follow the method above on a loopback server, preserve the four pairing blocks, report both priming and measured requests, and compare cold, resident-fresh and resident-reused conditions. Then vary suffixes, template switching and output length; use streaming to measure first content separately."
+      ]
+    ],
+    "refs": [
+      [
+        "llama.cpp server API, revision a105b1924",
+        "https://github.com/ggml-org/llama.cpp/blob/a105b1924/tools/server/README.md"
+      ]
+    ]
+  },
+  {
+    "id": "ngram-drafting",
+    "title": "When speculative drafting helps a small CPU model",
+    "kind": "Local pilot · 12 requests",
+    "metric": "Copy −20% · arithmetic +10%",
+    "figure": "Medians of two timed requests per condition and task; dots show the recorded trials. The chart reports latency, not tokens per second.",
+    "data": [
+      "ngram"
+    ],
+    "code": [
+      "ngram-pilot.py"
+    ],
+    "abstract": "We tested whether llama.cpp’s ngram-mod draft mechanism helps synthetic structured responses without loading a second model. Short thresholds helped a repetitive copying fixture but hurt short arithmetic. Default drafting slowed copying in this pilot. This argues for task-specific testing, not a blanket setting change.",
+    "sections": [
+      [
+        "Question",
+        "The mechanism predicts candidate tokens from repeated text. Verification can save work when many candidates are accepted; drafting and verifying unhelpful guesses can instead add overhead. We tested a short numeric call proposal and a long repetitive copy proposal."
+      ],
+      [
+        "Method",
+        "CPU-only Ubuntu/WSL2, llama.cpp b13004, LFM3-1.7B Q4_K_M, 3 requested threads (2 logical CPUs visible to WSL), 2,048 context, one slot and warmed cache. We compared no drafting, default ngram-mod and short thresholds (n-match=8, n-min=2, n-max=16). The requested app-level actions were synthetic; the harness verified expected function names and arguments but did not run tools. Two rounds reversed the order of configs. Each config round started its own server and warmed it; the timings exclude startup."
+      ],
+      [
+        "Results",
+        "Copy medians were 7.622 s without drafting, 8.099 s with default drafting, and 6.070 s with short thresholds. Arithmetic medians were 2.941 s, 2.908 s, and 3.248 s respectively. Across the two short-threshold copy trials, 80 of 96 drafted tokens were accepted; arithmetic accepted 4 of 32. Default copy accepted 32 of 120. All 12 responses matched the expected fixture. Acceptance counts are pooled within task and config; latency is medians, not a common-weight average across tasks."
+      ],
+      [
+        "Interpretation",
+        "The condition with high acceptance also had shorter observed latency. That pattern is consistent with speculative verification saving work on recurring text, but the sample cannot identify a crossover or isolate threshold effects from run-to-run variation. The approximately 1% decrease for default arithmetic is not evidence of a useful speedup."
+      ],
+      [
+        "Limits and replication",
+        "One model, two handcrafted inputs, two rounds, a single environment, no real tool execution, no concurrency and no held-out tasks. Copy and arithmetic differ in length and content, so do not attribute the contrast to length alone. The bundled harness can self-test without weights; a replication needs the referenced server and GGUF. Record raw candidate counts, wall time and output checks, expand the tasks, and avoid inferring energy savings from latency. For the measured ngram pilot, the GGUF SHA-256 was 5ba1edf4bc3571bf0a093335eb5adef0685a7a4196404a3f5e425af3545857bf."
+      ]
+    ],
+    "refs": [
+      [
+        "llama.cpp speculative decoding documentation",
+        "https://github.com/ggml-org/llama.cpp/blob/master/docs/speculative.md"
+      ],
+      [
+        "llama.cpp b13004 release artifacts",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13004"
+      ]
+    ]
+  },
+  {
+    "id": "structured-output",
+    "title": "Valid JSON is not a correct decision",
+    "kind": "Local checks + deterministic and synthetic tests",
+    "metric": "4/4 meaning · 2/4 exact format",
+    "figure": "Three distinct checks with different denominators. The scores are within each fixture set; they are not estimates of general model accuracy.",
+    "data": [
+      "gateway"
+    ],
+    "code": [
+      "totals.mjs",
+      "verify-totals.mjs",
+      "zero-event-calibration.cjs",
+      "verify-json.mjs"
+    ],
+    "abstract": "A local gateway returned the right content on four small tasks, but only two matched the response contract. A separate arithmetic study found the converse failure: valid JSON carrying wrong numbers. We separate transport, format, content and authorization and describe two deterministic checks that reduce different kinds of error.",
+    "sections": [
+      [
+        "Gateway acceptance",
+        "Four local OpenClaw requests on LFM3-1.7B Q4_K_M tested extraction, arithmetic, missing evidence and Arabic comprehension; tools were disabled. All four returned the intended meaning, but the extraction wrapped JSON in Markdown and the arithmetic appended a justification. Four different prompts and different warm states make the CLI timings useful as a trace, not a latency benchmark."
+      ],
+      [
+        "Structured arithmetic",
+        "In a separate Qwen fixture study (E04), two prompts with an example and two without were interleaved. Two of four replies passed raw schema and none passed expected-value checks; thus two bad values would have passed a syntax-only gate. E05 moved sum and count out of generation: on trusted bounded rows, a deterministic function rejected malformed and over-limit inputs. It passed 25 fixed fixtures and agreed with a BigInt oracle on 500 seeded inputs in two orders (1,000 checks). That does not validate the origin of the rows."
+      ],
+      [
+        "Synthetic decision guard",
+        "In the archived 48-proposal guard calibration (24 positive, 24 negative), schema alone accepted 10 of 24 negative proposals. Adding trusted synthetic state cut this to 1 of 24; one wrong action remained and the resulting accepted set included 5 incorrect actions out of 18. Simulating stale state for two otherwise valid proposals rejected both. The comparison re-scores the same proposal set; a rejection is not a model abstention, and none of these gates ran a real tool. A counterexample mattered: the proposed card existed but was not the missing card the user requested. Testing membership did not establish intent."
+      ],
+      [
+        "Uncertainty example",
+        "A separate calibration illustrates why zero observed failures would not prove safety. If the true risk is 5%, the chance of observing zero errors in 24 independent trials is about 29.2%; with only six independent worlds and perfect within-world dependence it rises to about 73.5%. The one-sided 95% upper limit, conditional on zero and independent equal-risk units, is 11.7% at 24 units and 39.3% at six, not zero."
+      ],
+      [
+        "Diagnostic context",
+        "The Windows pilot saw an older Qwen load failure both with and without tool declarations, so declaration was not necessary for the observed failure. An alternate LFM3 model reached a median 10.18 generated tokens/s in three warm trials but satisfied none of their number-only checks. The failure cause remains unknown. No Debian comparison was performed; the OS link is a planned experiment, not evidence of a winner."
+      ],
+      [
+        "Practical takeaway",
+        "Verify transport, parse a narrowed schema, validate values against an independent source, and check the current action preconditions outside the model. Measure exact-output and semantic pass rates separately and keep unexecuted proposals distinct from successful actions. The local sample is small, the worlds are synthetic and repeated, and the prototypes are not validated production controls."
+      ]
+    ],
+    "refs": [
+      [
+        "Berkeley Function Calling Leaderboard, ICML 2025",
+        "https://proceedings.mlr.press/v267/patil25a.html"
+      ]
+    ]
+  },
+  {
+    "id": "independent-evidence",
+    "title": "Verification helps when it adds evidence",
+    "kind": "Simulation + population enumeration",
+    "metric": "7.23% → 3.27% or 7.95%",
+    "figure": "Exact population enumeration for an always-copy condition (not sampled Monte Carlo error). These values are conditional on the specified model.",
+    "data": [
+      "verification",
+      "dependence"
+    ],
+    "code": [
+      "verification.cjs",
+      "dependence.cjs"
+    ],
+    "abstract": "In a synthetic belief-updating problem, spending the same verification budget on an independent source reduced decision error; re-reading the original source increased it when treated as independent. A companion experiment tested a diagnostic for shared failures without observing the ground truth.",
+    "sections": [
+      [
+        "E01 design",
+        "The truth is binary with positive prior 0.15. Five reports have symmetric error 0.18. Two reports copy a common origin with probability c, otherwise they provide separate reads. An extra source has error 0.05 when independent and copies the origin with probability ρ. Given a fixed 10% budget, we compared random checking with checking the cases closest to the decision boundary. The shipped simulation uses eight fixed seeds and 40,000 rows per seed and condition."
+      ],
+      [
+        "E01 result",
+        "In the always-copy condition, exact population enumeration for grouped evidence gave 7.2252% error without checking, 6.7359% with random independent checking, 3.2687% with targeted independent checking and 7.9498% with targeted copying. The archived JSON contains Monte Carlo estimates; they differ slightly. The two worlds and all joint reports can be enumerated. At the boundary, the selected layer has mass 0.1222128: the budget uniformly selects a share 0.10/0.1222128 of that layer."
+      ],
+      [
+        "Sensitivity",
+        "With fixed baseline targeting, total error is linear in ρ between the independent and copying endpoints. Interpolating the rounded values yields break-even near ρ=0.845. That is not a threshold for real agents. Treating genuinely independent sources as copies discards information, and an improvement in error need not improve log loss: report both when evaluating probabilities."
+      ],
+      [
+        "E02: diagnostic without truth labels",
+        "A second model uses five symmetric ±1 reports and the covariance between two disjoint agreement products, R·A and D·F. Under its conditional independence and symmetric-error assumptions this covariance vanishes; a common shock to all sources can make it nonzero. With 2,000 draws per run, 100 fixed-seed runs, and a heuristic |z|>3 threshold, the diagnostic flagged 100/100 runs at a 40% shared shock but only 10/100 at 10% and 3/100 at 5%; none in the specified clean scenarios."
+      ],
+      [
+        "Interpretation and limits",
+        "Dependence changes how much new information a check adds. A low alert rate for weak shocks means silence is not proof of independence. A positive alert is not proof of copying, either. The simulations share synthetic symmetric noise assumptions, known generating distributions and particular priors; they do not test deployed models, humans, or actual sources, or establish novelty."
+      ],
+      [
+        "Reproduction",
+        "Run both Node scripts and compare numeric values against the two archived JSON files. The E01 chart uses exact population numbers; the reproducibility bundle includes a separate enumerator. A future claim needs an independently annotated real-source dataset or alternative dependence structures, asymmetric errors, time drift and preregistered diagnostic thresholds."
+      ]
+    ],
+    "refs": []
+  },
+  {
+    "id": "agent-scheduling",
+    "title": "Scheduling background work on one inference slot",
+    "kind": "Discrete-event simulation · 64 paired seeds",
+    "metric": "44.80 → 18.13 min of model time",
+    "figure": "Foreground queue tail and timely coverage trade off. Percentages refer to events receiving a result within ten minutes in the synthetic reference condition.",
+    "data": [
+      "scheduling"
+    ],
+    "code": [
+      "scheduling.cjs"
+    ],
+    "abstract": "Does checking for changes before running a model reduce the cost of a background agent without losing events? We simulated a non-preemptive inference server. A periodic audit restored most of the coverage lost by a change-only policy, but the gap in tail latency and the stress case limit the claim.",
+    "sections": [
+      [
+        "Design",
+        "Sixty-four fixed, paired seeds generated the same eight-hour user and background traces for each of four policies. Policies: model call every five minutes, change gate only, change gate plus a ten-minute audit, and change gate plus a thirty-minute audit. The inference server has one non-preemptive slot. Interactive requests go first when the slot frees; they cannot interrupt a job already running. Audits are assumed able to see all events in the raw stream, even events invisible to the gate."
+      ],
+      [
+        "Endpoints",
+        "We count model calls and background busy time within the eight-hour window, and report P95/P99 of user queue wait, not time to a complete response. Events at the end have a 30-minute follow-up window; the primary coverage metric counts those processed within ten minutes of arrival."
+      ],
+      [
+        "Reference condition",
+        "At six background arrivals/hour, 10% invisible and 28 seconds background service, a ten-minute audit reduced scheduled calls from 96 to 38.86 and busy time from 44.80 to 18.13 minutes. P95 queue wait fell from 14.63 s to 5.47 s; P99 changed from 25.80 s to 22.09 s. On-time coverage was 99.406% vs 100% for fixed polling, and 89.987% for the gate alone."
+      ],
+      [
+        "Stress and design implications",
+        "With higher event density and eight additional seconds per event in a batch, the P95 benefit disappeared. A longer non-preemptive job can block the foreground even when the foreground has priority. Reducing the service burst length or avoiding dispatch immediately before time-sensitive work is a distinct mitigation; this study did not test it."
+      ],
+      [
+        "Limits and replication",
+        "The model uses assumed arrival and service distributions, not real trace captures. The raw audit does not fail in the generator; it may fail on a real system, changing the coverage. Runtime, compute energy and privacy impacts were not measured. Run the provided simulator with Node; it includes small invariants for missed-event recovery and no preemption. A real evaluation needs measured service distributions and independent event-ground-truth labels."
+      ]
+    ],
+    "refs": [
+      [
+        "llama.cpp benchmark: separating prompt processing and token generation",
+        "https://github.com/ggml-org/llama.cpp/tree/master/tools/llama-bench"
+      ]
+    ]
+  }
+]

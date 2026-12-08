@@ -1,0 +1,82 @@
+[
+  {
+    "block": 1,
+    "reuse": true,
+    "processed": 4,
+    "cached": 731,
+    "prompt_ms": 1159.9,
+    "gen_ms": 722.6,
+    "wall_ms": 1911,
+    "exact": false
+  },
+  {
+    "block": 1,
+    "reuse": false,
+    "processed": 735,
+    "cached": 0,
+    "prompt_ms": 23907.8,
+    "gen_ms": 723.6,
+    "wall_ms": 24636,
+    "exact": false
+  },
+  {
+    "block": 2,
+    "reuse": false,
+    "processed": 735,
+    "cached": 0,
+    "prompt_ms": 23925.3,
+    "gen_ms": 720.1,
+    "wall_ms": 24651,
+    "exact": false
+  },
+  {
+    "block": 2,
+    "reuse": true,
+    "processed": 4,
+    "cached": 731,
+    "prompt_ms": 1157,
+    "gen_ms": 716.7,
+    "wall_ms": 1879,
+    "exact": false
+  },
+  {
+    "block": 3,
+    "reuse": true,
+    "processed": 4,
+    "cached": 731,
+    "prompt_ms": 1155.5,
+    "gen_ms": 722.5,
+    "wall_ms": 1883,
+    "exact": false
+  },
+  {
+    "block": 3,
+    "reuse": false,
+    "processed": 735,
+    "cached": 0,
+    "prompt_ms": 23933.1,
+    "gen_ms": 718.4,
+    "wall_ms": 24689,
+    "exact": false
+  },
+  {
+    "block": 4,
+    "reuse": false,
+    "processed": 735,
+    "cached": 0,
+    "prompt_ms": 23908.2,
+    "gen_ms": 719.3,
+    "wall_ms": 24632,
+    "exact": false
+  },
+  {
+    "block": 4,
+    "reuse": true,
+    "processed": 4,
+    "cached": 731,
+    "prompt_ms": 1156.9,
+    "gen_ms": 747.6,
+    "wall_ms": 1909,
+    "exact": false
+  }
+]

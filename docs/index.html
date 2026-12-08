@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home | Hamo Fieldnotes</title><link rel="stylesheet" href="style.css"><script defer src="assets/studio.js"></script></head>
+<body><div class="site-root" id="top"><a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">H</span><span>Hamo Fieldnotes</span></a>
+<button class="menu-toggle" type="button" aria-controls="site-menu" aria-expanded="false">Menu</button>
+<nav class="site-nav" id="site-menu" aria-label="Primary"><ul><li><a href="index.html" aria-current="page">Home</a></li><li><a href="about-me.html">About Me</a></li><li><a href="education.html">Education</a></li><li><a href="skills.html">Skills</a></li><li><a href="projects.html">Projects</a></li></ul></nav>
+<a class="text-link github-header" href="https://github.com/hamo-cp">GitHub <span aria-hidden="true">↗</span></a>
+</div></header><main id="main" tabindex="-1"><section class="hero wrap" aria-labelledby="home-title">
+  <div class="hero-copy">
+    <p class="eyebrow">Hamo Fieldnotes · Student portfolio</p>
+    <h1 id="home-title">Hi, I’m Hamo<span class="accent">.</span></h1>
+    <p class="hero-lede">I’m a computer science student exploring local AI, cybersecurity, and offline software. I build small systems, test their limits, and document what I learn.</p>
+    <div class="actions"><a class="button primary" href="projects.html">Explore my projects <span aria-hidden="true">↗</span></a><a class="text-link" href="about-me.html">About me <span aria-hidden="true">→</span></a></div>
+    <p class="under-note"><span class="status-dot"></span> Faculty of Computers and Information<br><span class="under-indent">Innovation University · Egypt</span></p>
+  </div>
+  <section class="bench" data-switcher aria-labelledby="bench-title">
+    <div class="bench-header"><h2 id="bench-title">The workbench</h2><span class="bench-caption">Areas of practice</span></div>
+    <div class="board" data-board data-track="software" aria-hidden="true">
+      <div class="board-light"></div>
+      <div class="board-trace trace-a"></div><div class="board-trace trace-b"></div><div class="board-trace trace-c"></div>
+      <span class="board-port port-a">WEB</span><span class="board-port port-b">AI</span><span class="board-port port-c">SEC</span>
+      <span class="board-pulse"></span><div class="board-chip"><span class="chip-mark">H<span>.</span></span></div>
+    </div>
+    <div class="switch-controls" data-switch-controls hidden aria-label="Workbench topics">
+      <button type="button" data-switch="software" aria-controls="bench-software" aria-pressed="true">Software</button>
+      <button type="button" data-switch="ai" aria-controls="bench-ai" aria-pressed="false">Local AI</button>
+      <button type="button" data-switch="security" aria-controls="bench-security" aria-pressed="false">Security</button>
+    </div>
+    <div class="bench-notes" aria-live="polite">
+      <div id="bench-software" data-panel="software"><p><strong>Software.</strong> I build browser apps that give people control over their data. <a href="projects.html#cashpilot">Read the CashPilot case study</a>.</p></div>
+      <div id="bench-ai" data-panel="ai"><p><strong>Local AI.</strong> I design tests for reasoning, instruction following, and tool use. <a href="projects.html#local-qwen-agent">Explore the local agent experiment</a>.</p></div>
+      <div id="bench-security" data-panel="security"><p><strong>Security.</strong> I’m learning networking, permissions, and input validation. <a href="skills.html#skill-security">See the skills I’m practicing</a>.</p></div>
+    </div>
+  </section>
+</section>
+
+<section class="work-section" aria-labelledby="home-work">
+  <div class="wrap">
+    <header class="section-heading" data-reveal><div><p class="eyebrow">Project portfolio</p><h2 id="home-work">Selected work</h2></div><a class="text-link" href="projects.html">All projects <span aria-hidden="true">→</span></a></header>
+    <div class="work-grid">
+      <article class="work-tile" data-reveal>
+        <a href="projects.html#cashpilot" class="tile-link" aria-label="Read the CashPilot case study">
+          <div class="project-image cash-art" aria-hidden="true"><div class="cash-visual"><div class="cash-label">CashPilot <span>LOCAL STORAGE</span></div><div class="cash-ledger"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cash-baseline"></div></div></div>
+          <div class="tile-info"><div><p class="eyebrow">Personal finance · Web app</p><h3>CashPilot</h3><p>A finance tracker with records stored in the browser.</p></div><span class="round-arrow" aria-hidden="true">↗</span></div>
+        </a>
+      </article>
+      <article class="work-tile" data-reveal>
+        <a href="projects.html#catalyst" class="tile-link" aria-label="Read the Catalyst Chemistry case study">
+          <div class="project-image chem-art" aria-hidden="true"><div class="chem-visual"><div class="element element-n"><small>7</small><b>N</b><span>Nitrogen</span></div><div class="element element-c"><small>6</small><b>C</b><span>Carbon</span></div><div class="element element-o"><small>8</small><b>O</b><span>Oxygen</span></div></div></div>
+          <div class="tile-info"><div><p class="eyebrow">Education · Web app</p><h3>Catalyst Chemistry</h3><p>An Arabic chemistry companion for study and exam practice.</p></div><span class="round-arrow" aria-hidden="true">↗</span></div>
+        </a>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<section class="wrap page-section" aria-labelledby="fieldnotes-method">
+  <header class="section-heading"><div><p class="eyebrow">How I work</p><h2 id="fieldnotes-method">From idea to evidence</h2></div><a class="text-link" href="about-me.html">My approach <span aria-hidden="true">→</span></a></header>
+  <ol class="method-strip">
+    <li data-reveal><strong>Define a small problem.</strong><p>Pick a task I can explain and repeat. Make the expected result explicit before running it.</p></li>
+    <li data-reveal><strong>Test what could fail.</strong><p>Change one input or condition. Look for hidden assumptions around storage, latency, or labels.</p></li>
+    <li data-reveal><strong>Write down the limits.</strong><p>Keep observations separate from plans and leave notes that make the test repeatable.</p></li>
+  </ol>
+</section>
+</main>
+<footer class="site-footer"><div class="footer-inner wrap"><p>Hamo Fieldnotes · Student portfolio</p>
+<div class="footer-links"><a class="text-link" href="https://github.com/hamo-cp">GitHub <span aria-hidden="true">↗</span></a><a class="text-link" href="#top">Back to top <span aria-hidden="true">↑</span></a></div></div></footer>
+</div></body></html>

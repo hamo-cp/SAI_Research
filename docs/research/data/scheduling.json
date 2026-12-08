@@ -1,0 +1,308 @@
+{
+  "1/0.1/28": {
+    "heartbeat": {
+      "meanCalls": 96,
+      "meanBusyMinutes": 44.8,
+      "foregroundWaitP95": 14.629,
+      "foregroundWaitP99": 25.8,
+      "eventWithin10Pct": 100,
+      "eventProcessedPct": 100
+    },
+    "gate": {
+      "meanCalls": 6.781,
+      "meanBusyMinutes": 3.165,
+      "foregroundWaitP95": 1.466,
+      "foregroundWaitP99": 8.681,
+      "eventWithin10Pct": 88.142,
+      "eventProcessedPct": 88.142
+    },
+    "gate+audit10": {
+      "meanCalls": 7.609,
+      "meanBusyMinutes": 3.551,
+      "foregroundWaitP95": 1.62,
+      "foregroundWaitP99": 8.927,
+      "eventWithin10Pct": 99.605,
+      "eventProcessedPct": 100
+    },
+    "gate+audit30": {
+      "meanCalls": 7.672,
+      "meanBusyMinutes": 3.58,
+      "foregroundWaitP95": 1.622,
+      "foregroundWaitP99": 8.927,
+      "eventWithin10Pct": 94.071,
+      "eventProcessedPct": 100
+    }
+  },
+  "6/0.1/28": {
+    "heartbeat": {
+      "meanCalls": 96,
+      "meanBusyMinutes": 44.8,
+      "foregroundWaitP95": 14.629,
+      "foregroundWaitP99": 25.8,
+      "eventWithin10Pct": 100,
+      "eventProcessedPct": 100
+    },
+    "gate": {
+      "meanCalls": 36.094,
+      "meanBusyMinutes": 16.844,
+      "foregroundWaitP95": 5.188,
+      "foregroundWaitP99": 21.295,
+      "eventWithin10Pct": 89.987,
+      "eventProcessedPct": 89.987
+    },
+    "gate+audit10": {
+      "meanCalls": 38.859,
+      "meanBusyMinutes": 18.134,
+      "foregroundWaitP95": 5.469,
+      "foregroundWaitP99": 22.089,
+      "eventWithin10Pct": 99.406,
+      "eventProcessedPct": 100
+    },
+    "gate+audit30": {
+      "meanCalls": 38.672,
+      "meanBusyMinutes": 18.047,
+      "foregroundWaitP95": 5.407,
+      "foregroundWaitP99": 21.842,
+      "eventWithin10Pct": 93.492,
+      "eventProcessedPct": 100
+    }
+  },
+  "20/0.1/28": {
+    "heartbeat": {
+      "meanCalls": 96,
+      "meanBusyMinutes": 44.8,
+      "foregroundWaitP95": 14.629,
+      "foregroundWaitP99": 25.8,
+      "eventWithin10Pct": 100,
+      "eventProcessedPct": 100
+    },
+    "gate": {
+      "meanCalls": 75.063,
+      "meanBusyMinutes": 35.029,
+      "foregroundWaitP95": 11.43,
+      "foregroundWaitP99": 25.421,
+      "eventWithin10Pct": 90.101,
+      "eventProcessedPct": 90.101
+    },
+    "gate+audit10": {
+      "meanCalls": 78.078,
+      "meanBusyMinutes": 36.436,
+      "foregroundWaitP95": 12.107,
+      "foregroundWaitP99": 25.469,
+      "eventWithin10Pct": 99.62,
+      "eventProcessedPct": 100
+    },
+    "gate+audit30": {
+      "meanCalls": 77.313,
+      "meanBusyMinutes": 36.079,
+      "foregroundWaitP95": 11.813,
+      "foregroundWaitP99": 25.453,
+      "eventWithin10Pct": 93.336,
+      "eventProcessedPct": 100
+    }
+  },
+  "6/0/28": {
+    "heartbeat": {
+      "meanCalls": 96,
+      "meanBusyMinutes": 44.8,
+      "foregroundWaitP95": 14.629,
+      "foregroundWaitP99": 25.8,
+      "eventWithin10Pct": 100,
+      "eventProcessedPct": 100
+    },
+    "gate": {
+      "meanCalls": 39.141,
+      "meanBusyMinutes": 18.266,
+      "foregroundWaitP95": 5.477,
+      "foregroundWaitP99": 21.966,
+      "eventWithin10Pct": 100,
+      "eventProcessedPct": 100
+    },
+    "gate+audit10": {
+      "meanCalls": 39.141,
+      "meanBusyMinutes": 18.266,
+      "foregroundWaitP95": 5.477,
+      "foregroundWaitP99": 21.966,
+      "eventWithin10Pct": 100,
+      "eventProcessedPct": 100
+    },
+    "gate+audit30": {
+      "meanCalls": 39.141,
+      "meanBusyMinutes": 18.266,
+      "foregroundWaitP95": 5.477,
+      "foregroundWaitP99": 21.966,
+      "eventWithin10Pct": 100,
+      "eventProcessedPct": 100
+    }
+  },
+  "6/0.3/28": {
+    "heartbeat": {
+      "meanCalls": 96,
+      "meanBusyMinutes": 44.8,
+      "foregroundWaitP95": 14.629,
+      "foregroundWaitP99": 25.8,
+      "eventWithin10Pct": 100,
+      "eventProcessedPct": 100
+    },
+    "gate": {
+      "meanCalls": 29.234,
+      "meanBusyMinutes": 13.643,
+      "foregroundWaitP95": 4.308,
+      "foregroundWaitP99": 18.489,
+      "eventWithin10Pct": 69.399,
+      "eventProcessedPct": 69.399
+    },
+    "gate+audit10": {
+      "meanCalls": 38.094,
+      "meanBusyMinutes": 17.777,
+      "foregroundWaitP95": 5.425,
+      "foregroundWaitP99": 21.966,
+      "eventWithin10Pct": 98.592,
+      "eventProcessedPct": 100
+    },
+    "gate+audit30": {
+      "meanCalls": 35.906,
+      "meanBusyMinutes": 16.756,
+      "foregroundWaitP95": 5.042,
+      "foregroundWaitP99": 20.519,
+      "eventWithin10Pct": 79.693,
+      "eventProcessedPct": 100
+    }
+  },
+  "6/0.1/12": {
+    "heartbeat": {
+      "meanCalls": 96,
+      "meanBusyMinutes": 19.2,
+      "foregroundWaitP95": 4.805,
+      "foregroundWaitP99": 10.263,
+      "eventWithin10Pct": 100,
+      "eventProcessedPct": 100
+    },
+    "gate": {
+      "meanCalls": 36.094,
+      "meanBusyMinutes": 7.219,
+      "foregroundWaitP95": 2.456,
+      "foregroundWaitP99": 8.854,
+      "eventWithin10Pct": 89.987,
+      "eventProcessedPct": 89.987
+    },
+    "gate+audit10": {
+      "meanCalls": 38.859,
+      "meanBusyMinutes": 7.772,
+      "foregroundWaitP95": 2.603,
+      "foregroundWaitP99": 8.975,
+      "eventWithin10Pct": 99.718,
+      "eventProcessedPct": 100
+    },
+    "gate+audit30": {
+      "meanCalls": 38.672,
+      "meanBusyMinutes": 7.734,
+      "foregroundWaitP95": 2.543,
+      "foregroundWaitP99": 8.955,
+      "eventWithin10Pct": 93.586,
+      "eventProcessedPct": 100
+    }
+  },
+  "6/0.1/60": {
+    "heartbeat": {
+      "meanCalls": 96,
+      "meanBusyMinutes": 96,
+      "foregroundWaitP95": 46.481,
+      "foregroundWaitP99": 57.8,
+      "eventWithin10Pct": 100,
+      "eventProcessedPct": 100
+    },
+    "gate": {
+      "meanCalls": 36.094,
+      "meanBusyMinutes": 36.094,
+      "foregroundWaitP95": 22.983,
+      "foregroundWaitP99": 53.295,
+      "eventWithin10Pct": 89.987,
+      "eventProcessedPct": 89.987
+    },
+    "gate+audit10": {
+      "meanCalls": 38.859,
+      "meanBusyMinutes": 38.859,
+      "foregroundWaitP95": 25.605,
+      "foregroundWaitP99": 54.089,
+      "eventWithin10Pct": 99.061,
+      "eventProcessedPct": 100
+    },
+    "gate+audit30": {
+      "meanCalls": 38.672,
+      "meanBusyMinutes": 38.672,
+      "foregroundWaitP95": 25.312,
+      "foregroundWaitP99": 53.842,
+      "eventWithin10Pct": 93.367,
+      "eventProcessedPct": 100
+    }
+  },
+  "6/0.1/28/8": {
+    "heartbeat": {
+      "meanCalls": 96,
+      "meanBusyMinutes": 51.458,
+      "foregroundWaitP95": 18.807,
+      "foregroundWaitP99": 31.851,
+      "eventWithin10Pct": 100,
+      "eventProcessedPct": 100
+    },
+    "gate": {
+      "meanCalls": 36.094,
+      "meanBusyMinutes": 22.835,
+      "foregroundWaitP95": 7.378,
+      "foregroundWaitP99": 30.774,
+      "eventWithin10Pct": 89.987,
+      "eventProcessedPct": 89.987
+    },
+    "gate+audit10": {
+      "meanCalls": 38.859,
+      "meanBusyMinutes": 24.793,
+      "foregroundWaitP95": 8.128,
+      "foregroundWaitP99": 32.033,
+      "eventWithin10Pct": 99.28,
+      "eventProcessedPct": 100
+    },
+    "gate+audit30": {
+      "meanCalls": 38.672,
+      "meanBusyMinutes": 24.705,
+      "foregroundWaitP95": 7.886,
+      "foregroundWaitP99": 31.361,
+      "eventWithin10Pct": 93.461,
+      "eventProcessedPct": 100
+    }
+  },
+  "20/0.1/28/8": {
+    "heartbeat": {
+      "meanCalls": 96,
+      "meanBusyMinutes": 66.183,
+      "foregroundWaitP95": 28.112,
+      "foregroundWaitP99": 45.983,
+      "eventWithin10Pct": 100,
+      "eventProcessedPct": 100
+    },
+    "gate": {
+      "meanCalls": 75.063,
+      "meanBusyMinutes": 54.296,
+      "foregroundWaitP95": 26.349,
+      "foregroundWaitP99": 43.154,
+      "eventWithin10Pct": 90.101,
+      "eventProcessedPct": 90.101
+    },
+    "gate+audit10": {
+      "meanCalls": 78.078,
+      "meanBusyMinutes": 57.82,
+      "foregroundWaitP95": 28.127,
+      "foregroundWaitP99": 45.983,
+      "eventWithin10Pct": 99.318,
+      "eventProcessedPct": 100
+    },
+    "gate+audit30": {
+      "meanCalls": 77.313,
+      "meanBusyMinutes": 57.462,
+      "foregroundWaitP95": 27.7,
+      "foregroundWaitP99": 45.09,
+      "eventWithin10Pct": 93.19,
+      "eventProcessedPct": 100
+    }
+  }
+}

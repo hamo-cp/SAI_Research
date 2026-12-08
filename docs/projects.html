@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects | Hamo Fieldnotes</title><link rel="stylesheet" href="style.css"><script defer src="assets/studio.js"></script></head>
+<body><div class="site-root" id="top"><a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner wrap">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">H</span><span>Hamo Fieldnotes</span></a>
+<button class="menu-toggle" type="button" aria-controls="site-menu" aria-expanded="false">Menu</button>
+<nav class="site-nav" id="site-menu" aria-label="Primary"><ul><li><a href="index.html">Home</a></li><li><a href="about-me.html">About Me</a></li><li><a href="education.html">Education</a></li><li><a href="skills.html">Skills</a></li><li><a href="projects.html" aria-current="page">Projects</a></li></ul></nav>
+<a class="text-link github-header" href="https://github.com/hamo-cp">GitHub <span aria-hidden="true">↗</span></a>
+</div></header><main id="main" tabindex="-1"><header class="page-intro wrap"><p class="eyebrow">Projects</p><h1>What I’ve built<span class="accent">.</span></h1><p class="lede">Two browser apps with public source code, a local agent experiment, and an evaluation plan for small models.</p><a class="text-link research-jump" href="#research-experiments">Research &amp; experiments <span aria-hidden="true">↓</span></a></header>
+
+<section class="wrap page-section project-index" data-projects aria-label="Project index">
+  <div class="filter-bar" data-filters hidden><div class="switch-controls" role="group" aria-label="Filter projects"><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="web" aria-pressed="false">Web apps</button><button type="button" data-filter="ai" aria-pressed="false">Local AI</button></div><label class="project-search">Find a project<input type="search" data-project-search placeholder="Try offline, chemistry, or Qwen" maxlength="80"></label><p data-count role="status">4 projects</p></div><p class="empty-search" data-project-empty hidden>No projects match. Try a different term or choose All.</p>
+  <article class="case-study" id="cashpilot" data-category="web">
+    <div class="project-image cash-art" aria-hidden="true"><div class="cash-visual"><div class="cash-label">CashPilot <span>LOCAL STORAGE</span></div><div class="cash-ledger"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cash-baseline"></div></div></div>
+    <div class="case-copy"><p class="eyebrow">Web app · Public source</p><h2>CashPilot</h2><p>A personal finance PWA for tracking income, expenses, debts, investments, and budgets. The browser stores financial records locally.</p><ul class="stack" aria-label="Technologies"><li>JavaScript</li><li>Service worker</li><li>Chart.js</li></ul><details><summary>Design decisions and status</summary><p>The backup importer validates fields before writing. Market prices are fetched from public sources, while personal financial records stay in browser storage. This entry covers the web app. Android packaging is a separate effort.</p></details><a class="text-link" href="https://github.com/hamo-cp/cashpilot">CashPilot on GitHub <span aria-hidden="true">↗</span></a></div>
+  </article>
+  <article class="case-study" id="catalyst" data-category="web">
+    <div class="project-image chem-art" aria-hidden="true"><div class="chem-visual"><div class="element element-n"><small>7</small><b>N</b><span>Nitrogen</span></div><div class="element element-c"><small>6</small><b>C</b><span>Carbon</span></div><div class="element element-o"><small>8</small><b>O</b><span>Oxygen</span></div></div></div>
+    <div class="case-copy"><p class="eyebrow">Web app · Public source</p><h2>Catalyst Chemistry</h2><p>An Arabic chemistry PWA that pairs reference material with practice. It includes an interactive periodic table, quizzes, and flashcards.</p><ul class="stack" aria-label="Technologies"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>PWA</li></ul><details><summary>Learning flow and status</summary><p>The README describes a study flow from a formula or concept to a short quiz, then flashcard practice. It documents offline access after the first load and lists the Exam Center as in development.</p></details><a class="text-link" href="https://github.com/hamo-cp/catalyst">Catalyst on GitHub <span aria-hidden="true">↗</span></a></div>
+  </article>
+  <article class="case-study" id="local-qwen-agent" data-category="ai">
+    <div class="project-image model-art" aria-hidden="true"><div class="model-visual"><span>Qwen3.5-2B</span><span>Qwen3.5-4B</span><span>llama.cpp</span><span>OpenClaw</span></div></div>
+    <div class="case-copy"><p class="eyebrow">Local AI · Agent experiment</p><h2>Local Qwen Agent</h2><p>I used llama.cpp to run Qwen locally and connected it to OpenClaw to see how a compact model handled agent requests and tool use.</p><ul class="stack" aria-label="Models and tools"><li>Qwen3.5-2B</li><li>Qwen3.5-4B</li><li>llama.cpp</li><li>OpenClaw</li></ul><details><summary>Initial run and follow-up</summary><p>I tested whether the 2B model could propose a tool call in the expected format. That trial did not execute a real tool. A comparable end-to-end run for the 4B model is still pending.</p></details></div>
+  </article>
+  <article class="case-study" id="model-evaluation" data-category="ai">
+    <div class="project-image model-art" aria-hidden="true"><div class="model-visual"><span>Arabic task</span><span>English task</span><span>Local model</span><span>Output review</span></div></div>
+    <div class="case-copy"><p class="eyebrow">Research · Experiment setup</p><h2>Small Model Evaluation</h2><p>A bilingual experiment about how compact local language models follow instructions, reason through tasks, and use tools.</p><ul class="stack" aria-label="Evaluation methods"><li>Test cases</li><li>Arabic + English</li><li>Tool-use checks</li></ul><details><summary>Experiment scope and status</summary><p>The current work covers test design and simulated tool checks. The next step is to run the same cases with real local models and record their settings and outputs. Model comparisons are pending.</p></details></div>
+  </article>
+</section>
+
+
+<section class="wrap page-section" aria-labelledby="trace-example">
+  <div class="evidence-lab" data-switcher>
+    <header><p class="eyebrow">Interactive explainer · Synthetic example</p><h2 id="trace-example">What counts as a tool-use test?</h2><p>This walkthrough illustrates the method. It does not run a model or call a tool.</p></header>
+    <div class="switch-controls trace-controls" data-switch-controls hidden aria-label="Walkthrough steps">
+      <button type="button" data-switch="input" aria-controls="trace-input" aria-pressed="true">1. Input</button>
+      <button type="button" data-switch="proposal" aria-controls="trace-proposal" aria-pressed="false">2. Proposal</button>
+      <button type="button" data-switch="check" aria-controls="trace-check" aria-pressed="false">3. Check</button>
+    </div>
+    <div class="trace-panels" aria-live="polite">
+      <div id="trace-input" data-panel="input"><h3>Define the expected response</h3><p>Ask for the record with ID Q42. For this example, require a tool name and its argument; do not grant the model permission to execute anything.</p></div>
+      <div id="trace-proposal" data-panel="proposal"><h3>Inspect the proposed call</h3><pre><code>{"tool":"lookup_demo","id":"Q42"}</code></pre><p>This is a hand-written example of structured output, not captured model output.</p></div>
+      <div id="trace-check" data-panel="check"><h3>Check format and meaning separately</h3><p>Does the response parse? Is the tool allowed? Does its ID exactly match Q42? Passing these checks says nothing about whether a real tool would execute successfully.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="wrap page-section" id="research-experiments" aria-labelledby="research-heading">
+  <header class="section-heading"><div><p class="eyebrow">Technical reports · Issue 01</p><h2 id="research-heading">Research &amp; experiments</h2><p class="section-note">Five full-length reports with figures, recorded measurements and reproducible analyses. Local observations and simulations are labeled separately.</p></div><a class="text-link" href="research/index.html">Open the research library <span aria-hidden="true">→</span></a></header>
+</section>
+</main>
+<footer class="site-footer"><div class="footer-inner wrap"><p>Hamo Fieldnotes · Student portfolio</p>
+<div class="footer-links"><a class="text-link" href="https://github.com/hamo-cp">GitHub <span aria-hidden="true">↗</span></a><a class="text-link" href="#top">Back to top <span aria-hidden="true">↑</span></a></div></div></footer>
+</div></body></html>

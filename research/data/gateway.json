@@ -1,0 +1,144 @@
+{
+  "tasks": [
+    [
+      "extract",
+      40.645,
+      1,
+      0
+    ],
+    [
+      "arithmetic",
+      19.069,
+      1,
+      0
+    ],
+    [
+      "missing information",
+      17.841,
+      1,
+      1
+    ],
+    [
+      "Arabic comprehension",
+      17.667,
+      1,
+      1
+    ]
+  ],
+  "windows": {
+    "start_mib": 9525,
+    "runs": [
+      {
+        "MinAvailableMiB": 4237,
+        "PeakPagesOutPerSec": 0,
+        "Label": "warmup",
+        "InputN": 25,
+        "PeakPagesInPerSec": 92,
+        "Pass": false,
+        "Finish": "stop",
+        "WallMs": 8359,
+        "PromptTPS": 8.187846223077543,
+        "Polls": 9,
+        "GenTPS": 10.127710428503429,
+        "OutputN": 10
+      },
+      {
+        "MinAvailableMiB": 4234,
+        "PeakPagesOutPerSec": 0,
+        "Label": "short_a",
+        "InputN": 25,
+        "PeakPagesInPerSec": 0,
+        "Pass": false,
+        "Finish": "stop",
+        "WallMs": 4144,
+        "PromptTPS": 8.138498250392427,
+        "Polls": 5,
+        "GenTPS": 10.121628232595018,
+        "OutputN": 10
+      },
+      {
+        "MinAvailableMiB": 4234,
+        "PeakPagesOutPerSec": 0,
+        "Label": "short_b",
+        "InputN": 25,
+        "PeakPagesInPerSec": 113,
+        "Pass": false,
+        "Finish": "stop",
+        "WallMs": 4127,
+        "PromptTPS": 8.13889844079053,
+        "Polls": 5,
+        "GenTPS": 10.218354890277574,
+        "OutputN": 10
+      },
+      {
+        "MinAvailableMiB": 4230,
+        "PeakPagesOutPerSec": 0,
+        "Label": "short_c",
+        "InputN": 25,
+        "PeakPagesInPerSec": 30,
+        "Pass": false,
+        "Finish": "length",
+        "WallMs": 8347,
+        "PromptTPS": 8.136406861025087,
+        "Polls": 9,
+        "GenTPS": 10.177021714083287,
+        "OutputN": 48
+      }
+    ]
+  },
+  "e04": [
+    [
+      "A1",
+      0,
+      0,
+      29.98
+    ],
+    [
+      "B1",
+      1,
+      0,
+      17.21
+    ],
+    [
+      "B2",
+      0,
+      0,
+      25.42
+    ],
+    [
+      "A2",
+      1,
+      0,
+      17.69
+    ]
+  ],
+  "guard": [
+    [
+      "Schema only",
+      10,
+      24,
+      18,
+      31,
+      0,
+      13
+    ],
+    [
+      "Schema + world state",
+      1,
+      24,
+      5,
+      18,
+      0,
+      13
+    ],
+    [
+      "State unavailable for two valid cases",
+      1,
+      24,
+      5,
+      16,
+      2,
+      13
+    ]
+  ]
+}
