@@ -19,9 +19,22 @@
     <div class="bench-header"><h2 id="bench-title">The workbench</h2><span class="bench-caption">Areas of practice</span></div>
     <div class="board" data-board data-track="software" aria-hidden="true">
       <div class="board-light"></div>
+      <svg class="board-circuit" viewBox="0 0 1000 540" preserveAspectRatio="none">
+        <path class="route route-software" d="M500 260 C420 250 370 110 270 110 S145 110 82 110"></path>
+        <path class="route route-ai" d="M500 260 C610 260 650 225 740 225 S865 225 930 225"></path>
+        <path class="route route-security" d="M500 260 C520 355 650 465 770 465 S865 465 900 465"></path>
+        <circle class="route-node node-software" cx="82" cy="110" r="8"></circle>
+        <circle class="route-node node-ai" cx="930" cy="225" r="8"></circle>
+        <circle class="route-node node-security" cx="900" cy="465" r="8"></circle>
+      </svg>
       <div class="board-trace trace-a"></div><div class="board-trace trace-b"></div><div class="board-trace trace-c"></div>
       <span class="board-port port-a">WEB</span><span class="board-port port-b">AI</span><span class="board-port port-c">SEC</span>
-      <span class="board-pulse"></span><div class="board-chip"><img class="chip-image" src="assets/mohamed-kafafy-mark.webp" alt="" aria-hidden="true" width="128" height="128" decoding="async"></div>
+      <span class="board-pulse"></span>
+      <div class="board-chip">
+        <span class="board-core" aria-hidden="true"></span>
+        <span class="board-orbit" aria-hidden="true"></span>
+        <img class="chip-image" src="assets/mohamed-kafafy-mark.webp" alt="" aria-hidden="true" width="128" height="128" decoding="async">
+      </div>
     </div>
     <div class="switch-controls" data-switch-controls hidden aria-label="Workbench topics">
       <button type="button" data-switch="software" aria-controls="bench-software" aria-pressed="true">Software</button>
@@ -42,13 +55,13 @@
     <div class="work-grid">
       <article class="work-tile" data-reveal>
         <a href="projects.html#cashpilot" class="tile-link" aria-label="Read the CashPilot case study">
-          <div class="project-image cash-art" aria-hidden="true"><div class="cash-visual"><div class="cash-label">CashPilot <span>LOCAL STORAGE</span></div><div class="cash-ledger"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cash-baseline"></div></div></div>
+          <div class="project-image cash-art" data-visual-card aria-hidden="true"><div class="cash-visual"><div class="cash-label">CashPilot <span>LOCAL STORAGE</span></div><div class="cash-ledger"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cash-baseline"></div></div></div>
           <div class="tile-info"><div><p class="eyebrow">Personal finance · Web app</p><h3>CashPilot</h3><p>A finance tracker with records stored in the browser.</p></div><span class="round-arrow" aria-hidden="true">↗</span></div>
         </a>
       </article>
       <article class="work-tile" data-reveal>
         <a href="projects.html#catalyst" class="tile-link" aria-label="Read the Catalyst Chemistry case study">
-          <div class="project-image chem-art" aria-hidden="true"><div class="chem-visual"><div class="element element-n"><small>7</small><b>N</b><span>Nitrogen</span></div><div class="element element-c"><small>6</small><b>C</b><span>Carbon</span></div><div class="element element-o"><small>8</small><b>O</b><span>Oxygen</span></div></div></div>
+          <div class="project-image chem-art" data-visual-card aria-hidden="true"><div class="chem-visual"><div class="element element-n"><small>7</small><b>N</b><span>Nitrogen</span></div><div class="element element-c"><small>6</small><b>C</b><span>Carbon</span></div><div class="element element-o"><small>8</small><b>O</b><span>Oxygen</span></div></div></div>
           <div class="tile-info"><div><p class="eyebrow">Education · Web app</p><h3>Catalyst Chemistry</h3><p>An Arabic chemistry companion for study and exam practice.</p></div><span class="round-arrow" aria-hidden="true">↗</span></div>
         </a>
       </article>

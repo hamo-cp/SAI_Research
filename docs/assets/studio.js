@@ -134,20 +134,101 @@ if ('IntersectionObserver' in window) {
 const board = document.querySelector('[data-board]');
 if (board) {
   let pendingFrame = 0;
+  let pendingPointer = null;
+
+  const placeBoardLight = (clientX, clientY) => {
+    const rect = board.getBoundingClientRect();
+    const x = Math.max(0, Math.min(rect.width, clientX - rect.left));
+    const y = Math.max(0, Math.min(rect.height, clientY - rect.top));
+    const nx = x / Math.max(rect.width, 1);
+    const ny = y / Math.max(rect.height, 1);
+    board.style.setProperty('--beam-x', `${x}px`);
+    board.style.setProperty('--beam-y', `${y}px`);
+    board.style.setProperty('--parallax-x', `${(0.5 - nx) * 11}px`);
+    board.style.setProperty('--parallax-y', `${(0.5 - ny) * 8}px`);
+    board.style.setProperty('--tap-x', `${x}px`);
+    board.style.setProperty('--tap-y', `${y}px`);
+  };
+
   board.addEventListener('pointermove', (event) => {
     if (event.pointerType !== 'mouse' || reduceMotion.matches || pendingFrame) return;
-    const { clientX, clientY } = event;
+    pendingPointer = { x: event.clientX, y: event.clientY };
     pendingFrame = requestAnimationFrame(() => {
       pendingFrame = 0;
-      const rect = board.getBoundingClientRect();
-      board.style.setProperty('--beam-x', `${clientX - rect.left}px`);
-      board.style.setProperty('--beam-y', `${clientY - rect.top}px`);
+      if (pendingPointer) placeBoardLight(pendingPointer.x, pendingPointer.y);
     });
   });
+
+  board.addEventListener('pointerdown', (event) => {
+    if (reduceMotion.matches) return;
+    placeBoardLight(event.clientX, event.clientY);
+    board.classList.remove('is-tapped');
+    void board.offsetWidth;
+    board.classList.add('is-tapped');
+  });
+
+  board.addEventListener('animationend', (event) => {
+    if (event.animationName === 'board-ripple') board.classList.remove('is-tapped');
+  });
+
   board.addEventListener('pointerleave', () => {
     cancelAnimationFrame(pendingFrame);
     pendingFrame = 0;
+    pendingPointer = null;
     board.style.removeProperty('--beam-x');
     board.style.removeProperty('--beam-y');
+    board.style.removeProperty('--parallax-x');
+    board.style.removeProperty('--parallax-y');
+  });
+}
+
+for (const visual of document.querySelectorAll('[data-visual-card]')) {
+  let pendingFrame = 0;
+  let pendingPointer = null;
+  const applyVisualPointer = (clientX, clientY) => {
+    const rect = visual.getBoundingClientRect();
+    const x = Math.max(0, Math.min(rect.width, clientX - rect.left));
+    const y = Math.max(0, Math.min(rect.height, clientY - rect.top));
+    const nx = x / Math.max(rect.width, 1);
+    const ny = y / Math.max(rect.height, 1);
+    visual.style.setProperty('--visual-light-x', `${nx * 100}%`);
+    visual.style.setProperty('--visual-light-y', `${ny * 100}%`);
+    visual.style.setProperty('--visual-x', `${(nx - 0.5) * 12}px`);
+    visual.style.setProperty('--visual-y', `${(ny - 0.5) * 9}px`);
+    visual.style.setProperty('--visual-rotation', `${(nx - 0.5) * 4}deg`);
+    visual.classList.add('is-interacting');
+  };
+
+  visual.addEventListener('pointermove', (event) => {
+    if (event.pointerType !== 'mouse' || reduceMotion.matches || pendingFrame) return;
+    pendingPointer = { x: event.clientX, y: event.clientY };
+    pendingFrame = requestAnimationFrame(() => {
+      pendingFrame = 0;
+      if (pendingPointer) applyVisualPointer(pendingPointer.x, pendingPointer.y);
+    });
+  });
+
+  visual.addEventListener('pointerdown', (event) => {
+    if (reduceMotion.matches) return;
+    applyVisualPointer(event.clientX, event.clientY);
+    if (event.pointerType !== 'mouse') {
+      visual.classList.remove('is-pressed');
+      void visual.offsetWidth;
+      visual.classList.add('is-pressed');
+    }
+  });
+
+  visual.addEventListener('animationend', (event) => {
+    if (event.animationName === 'visual-tap') visual.classList.remove('is-pressed');
+  });
+
+  visual.addEventListener('pointerleave', () => {
+    cancelAnimationFrame(pendingFrame);
+    pendingFrame = 0;
+    pendingPointer = null;
+    visual.classList.remove('is-interacting', 'is-pressed');
+    for (const property of ['--visual-light-x','--visual-light-y','--visual-x','--visual-y','--visual-rotation']) {
+      visual.style.removeProperty(property);
+    }
   });
 }

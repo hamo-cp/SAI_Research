@@ -287,3 +287,228 @@ details p { padding-bottom: .72rem; font-size: .94rem; }
 .research-card h3 { margin-bottom:.65rem; }
 .research-card .research-metric { color:var(--accent); font:700 clamp(.9rem,2vw,1.12rem)/1.45 var(--mono); margin-bottom:.5rem; overflow-wrap:anywhere; }
 @media (max-width:760px) { .research-grid { grid-template-columns:1fr; } }
+
+
+/* Immersive brand and project visuals */
+.brand-image {
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 1px 2px #22231e35);
+}
+.brand:hover .brand-image,
+.brand:focus-visible .brand-image,
+.brand:active .brand-image {
+  filter: drop-shadow(0 0 .38rem #d49a4fbb);
+}
+
+.board {
+  background-size: 108% 108%;
+  background-position: calc(50% + var(--parallax-x, 0px)) calc(50% + var(--parallax-y, 0px));
+  transition: background-position .22s ease-out, border-color .3s ease, box-shadow .3s ease;
+}
+.board::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #10150e55, transparent 22% 78%, #10150e55),
+    linear-gradient(0deg, #10150e55, transparent 24% 76%, #10150e55);
+}
+.board::after {
+  content: "";
+  position: absolute;
+  z-index: 8;
+  left: var(--tap-x, 50%);
+  top: var(--tap-y, 48%);
+  width: 2rem;
+  aspect-ratio: 1;
+  border: 1px solid #ffe0a0;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(.25);
+}
+.board-light {
+  z-index: 2;
+  opacity: .92;
+  background:
+    radial-gradient(circle 190px at var(--beam-x, 50%) var(--beam-y, 48%), #f4c46b45, transparent 72%),
+    radial-gradient(ellipse at 50% 48%, #c6803433, transparent 42%);
+  transition: opacity .25s ease;
+}
+.board-circuit {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.board-circuit .route {
+  fill: none;
+  stroke: #d99a4d;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 7 17;
+  opacity: .19;
+  vector-effect: non-scaling-stroke;
+  transition: opacity .28s ease, stroke-width .28s ease, filter .28s ease;
+}
+.board-circuit .route-node {
+  fill: #292b20;
+  stroke: #c18b43;
+  stroke-width: 2.5;
+  opacity: .42;
+  vector-effect: non-scaling-stroke;
+  transition: opacity .28s ease, fill .28s ease, filter .28s ease;
+}
+.board[data-track="software"] .route-software,
+.board[data-track="ai"] .route-ai,
+.board[data-track="security"] .route-security {
+  stroke: #ffd68c;
+  stroke-width: 5;
+  opacity: .98;
+  filter: drop-shadow(0 0 5px #efad4c) drop-shadow(0 0 11px #d98532);
+  animation: circuit-flow 2.35s linear infinite;
+}
+.board[data-track="software"] .node-software,
+.board[data-track="ai"] .node-ai,
+.board[data-track="security"] .node-security {
+  opacity: 1;
+  fill: #f0bd66;
+  filter: drop-shadow(0 0 8px #ffcb78);
+}
+.board-trace { z-index: 3; opacity: .12; }
+.board-port { z-index: 5; }
+.board-pulse { z-index: 6; }
+.board-chip {
+  z-index: 7;
+  width: clamp(7.8rem, 18vw, 10.5rem);
+  aspect-ratio: 1;
+  isolation: isolate;
+}
+.board-chip::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: 8%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #fff7e4 0 33%, #e9bd77 34% 39%, #a96b37 41% 43%, #3a2b1d 46% 49%, #d99d4e55 53%, transparent 72%);
+  box-shadow: 0 0 18px #efad4c88, 0 0 46px #e8a75055;
+  animation: hub-breathe 4.6s ease-in-out infinite;
+}
+.board-chip::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 1%;
+  border: 1px solid #e6b76875;
+  border-radius: 50%;
+  box-shadow: 0 0 0 7px #d69b4b15, inset 0 0 18px #f4bc5e36;
+  animation: hub-orbit 8s linear infinite;
+}
+.chip-image {
+  position: relative;
+  z-index: 1;
+  width: 75%;
+  height: 75%;
+  object-fit: contain;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  filter: drop-shadow(0 0 3px #fff0d3) drop-shadow(0 0 7px #dca454aa);
+  transition: filter .3s ease;
+}
+.board:hover .chip-image,
+.board.is-tapped .chip-image {
+  animation: logo-signal 1.45s ease-in-out infinite;
+}
+.board.signal-change .board-chip {
+  animation: hub-response .72s ease-out;
+}
+.board.is-tapped::after { animation: board-ripple .78s ease-out both; }
+@keyframes circuit-flow { to { stroke-dashoffset: -96; } }
+@keyframes hub-breathe {
+  0%, 100% { transform: scale(.96); opacity: .8; }
+  50% { transform: scale(1.045); opacity: 1; }
+}
+@keyframes hub-orbit { to { rotate: 360deg; } }
+@keyframes hub-response {
+  0% { scale: .94; }
+  55% { scale: 1.08; }
+  100% { scale: 1; }
+}
+@keyframes board-ripple {
+  0% { opacity: .8; transform: translate(-50%, -50%) scale(.25); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(8.5); }
+}
+
+/* Existing project artwork now responds as a tactile surface. */
+[data-visual-card] {
+  --visual-light-x: 50%;
+  --visual-light-y: 50%;
+  position: relative;
+  isolation: isolate;
+  transform: translateZ(0);
+}
+[data-visual-card]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(circle at var(--visual-light-x) var(--visual-light-y), #ffd58a50, transparent 46%),
+    linear-gradient(135deg, #fff4d322, transparent 48%, #05080535);
+  mix-blend-mode: screen;
+  transition: opacity .28s ease;
+}
+[data-visual-card].is-interacting::after,
+[data-visual-card]:hover::after { opacity: .95; }
+[data-visual-card] :is(.cash-visual, .chem-visual, .model-visual) {
+  --base-rotation: 0deg;
+  transform:
+    translate3d(var(--visual-x, 0px), var(--visual-y, 0px), 0)
+    rotate(calc(var(--base-rotation) + var(--visual-rotation, 0deg)))
+    scale(var(--visual-scale, 1));
+  transform-origin: center;
+  transition: transform .22s cubic-bezier(.2,.7,.2,1), filter .25s ease;
+  will-change: transform;
+}
+[data-visual-card].cash-art .cash-visual { --base-rotation: -3deg; }
+[data-visual-card].chem-art .chem-visual { --base-rotation: 3deg; }
+[data-visual-card].is-interacting :is(.cash-visual, .chem-visual, .model-visual),
+[data-visual-card]:hover :is(.cash-visual, .chem-visual, .model-visual) {
+  --visual-scale: 1.055;
+  filter: drop-shadow(0 .8rem 1rem #111a);
+}
+[data-visual-card].is-pressed :is(.cash-visual, .chem-visual, .model-visual) {
+  animation: visual-tap .52s ease-out;
+}
+@keyframes visual-tap {
+  0% { scale: .96; }
+  55% { scale: 1.08; }
+  100% { scale: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .board:hover { border-color: #c18b43; box-shadow: inset 0 0 28px #e5a74725, 0 0 0 1px #d59a4c35; }
+  [data-visual-card]:hover { box-shadow: inset 0 0 0 1px #f5d49b55; }
+}
+@media (max-width: 760px) {
+  .board { background-size: 116% 116%; }
+  .board-chip { width: clamp(6.9rem, 29vw, 9rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .board { background-position: center; }
+  .board-chip::before, .board-chip::after { animation: none !important; }
+  .board-circuit .route { animation: none !important; stroke-dasharray: none; }
+  [data-visual-card] :is(.cash-visual, .chem-visual, .model-visual) { will-change: auto; }
+}
