@@ -76,7 +76,7 @@ tables={
 'agent-scheduling':tab(['Policy','Calls','Busy min','Wait P95 / P99 (s)','≤10 min (%)'],[(l,v['meanCalls'],v['meanBusyMinutes'],f"{v['foregroundWaitP95']} / {v['foregroundWaitP99']}",v['eventWithin10Pct']) for l,v in zip(['5-min polling','Change only','+10-min audit','+30-min audit'],s.values())])
 }
 def shell(title,html,prefix=''):
- return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{h(title)} · Hamo Fieldnotes</title><link rel="stylesheet" href="{prefix}research.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><a href="{prefix}index.html">Hamo Fieldnotes / Research Library</a><span>DECEMBER 2026 · v1.0</span></header><main id="main">{html}</main><footer>Independent student technical reports · Not peer-reviewed</footer></body></html>"""
+ return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{h(title)} · Mohamed Kafafy Fieldnotes</title><link rel="stylesheet" href="{prefix}research.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="mast"><a href="{prefix}index.html">Mohamed Kafafy Fieldnotes / Research Library</a><span>DECEMBER 2026 · v1.0</span></header><main id="main">{html}</main><footer>Independent student technical reports · Not peer-reviewed</footer></body></html>"""
 def anchors(pathnames,prefix):return ''.join(f'<li><a href="{prefix}{h(p)}" download>{h(Path(p).name)}</a></li>' for p in pathnames)
 for i,p in enumerate(papers,1):
  slug=p['id']; n=f'R{i:02}'; fig=f'figures/{slug}.svg'
@@ -85,7 +85,7 @@ for i,p in enumerate(papers,1):
  refs=''.join(f'<li><a href="{url}">{h(label)}</a></li>' for label,url in p['refs'])
  def aid(j): return f'section-{j}'
  title=f'<p class="kicker">{n} / {h(p["kind"])}</p><h1>{h(p["title"])}</h1>'
- header=f'<header class="intro">{title}<p class="metric">{h(p["metric"])}</p><p class="abstract">{h(p["abstract"])}</p><p class="mark">Technical report • v1.0 • Hamo Fieldnotes</p></header>'
+ header=f'<header class="intro">{title}<p class="metric">{h(p["metric"])}</p><p class="abstract">{h(p["abstract"])}</p><p class="mark">Technical report • v1.0 • Mohamed Kafafy Fieldnotes</p></header>'
  items=''.join(f'<li><a href="#{aid(j)}">{h(name)}</a></li>' for j,(name,_) in enumerate(p['sections']))
  section=''.join(f'<section id="{aid(j)}"><h2>{h(name)}</h2><p>{h(body)}</p></section>' for j,(name,body) in enumerate(p['sections']))
  evidence=f'<figure><img src="../{fig}" alt="{h(p["figure"])}"><figcaption>Figure 1. {h(p["figure"])} <a href="../figures/{slug}.png" download>Download PNG</a>.</figcaption></figure><section id="measurements"><h2>Recorded measurements</h2>{tables[slug]}</section><section id="artifacts"><h2>Data and code</h2><p><a href="../pdf/{slug}.pdf" download>Download this report as PDF</a></p><ul class="downloads">{anchors(dat+code,"../")}</ul></section>'
